@@ -1,0 +1,9 @@
+{
+    "name": "comments-say-why",
+    "version": "0.1.0",
+    "description": "Code comments that explain why, not what. The agent writes a comment only for what the code cannot say, and removes comments that repeat the code on lines it is already editing.",
+    "author": {
+        "name": "Nikhil Pareek"
+},
+"keywords": ["comments", "code-quality", "readability", "documentation"]
+}

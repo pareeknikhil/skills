@@ -1,0 +1,32 @@
+{
+  "name": "pareeknikhil",
+  "interface": {
+    "displayName": "Nikhil Pareek's Skills"
+  },
+  "plugins": [
+    {
+      "name": "comments-say-why",
+      "source": {
+        "source": "local",
+        "path": "./plugins/comments-say-why"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "straight-answers",
+      "source": {
+        "source": "local",
+        "path": "./plugins/straight-answers"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

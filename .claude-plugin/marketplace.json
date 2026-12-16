@@ -1,0 +1,18 @@
+{
+  "name": "pareeknikhil",
+  "owner": {
+    "name": "Nikhil Pareek"
+  },
+  "plugins": [
+    {
+      "name": "comments-say-why",
+      "source": "./plugins/comments-say-why",
+      "description": "Write code comments that explain why, not what."
+    },
+    {
+      "name": "straight-answers",
+      "source": "./plugins/straight-answers",
+      "description": "Answer directly, use plain language, and ask before making changes."
+    }
+  ]
+}
