@@ -13,6 +13,8 @@ A one-skill plugin for coding agents that makes the agent write code comments th
 
 Works with any language. The agent can select the skill when writing or editing code; it is not an always-on session rule. No hook or script is required.
 
+The instructions are in [SKILL.md](plugins/comments-say-why/skills/comments-say-why/SKILL.md).
+
 ### Try it
 
 Register the marketplace first using the [installation instructions](#installation). For Claude Code, run in your terminal:
@@ -27,13 +29,11 @@ Then ask your coding agent to write or edit some code and look at the comments i
 
 A small plugin for coding agents with seven rules: answer first, match detail to the question's complexity, use plain words, don't just agree, discuss and ask before any change, show changes clearly, and avoid filler.
 
-The rules are in [straight-answers.mdc](plugins/straight-answers/rules/straight-answers.mdc). Automatic loading depends on the agent:
+Invoke straight-answers and ask the agent to follow it throughout the session.
+Automatic selection is also possible, but session-wide activation is not guaranteed.
+No hooks or scripts are required.
 
-- **Claude Code:** the [SessionStart hook](plugins/straight-answers/hooks/hooks.json) loads the rules at session start, on resume, after `/clear`, and after compaction. See [Claude's hook reference](https://code.claude.com/docs/en/hooks#sessionstart).
-- **Codex:** the existing hook is declared in the portable manifest. OpenAI currently documents bundled plugin hooks for manual desktop installs; the user must review and trust the hook before it runs. Do not assume automatic loading in every Codex client. See [OpenAI's bundled hook guidance](https://developers.openai.com/plugins/build/plugins#bundled-mcp-servers-and-lifecycle-hooks).
-- **Cursor:** loads the shared rules file as a native rule with `alwaysApply: true`. No hook is required.
-
-The hook uses `cat` and requires a compatible shell. Windows is untested.
+The instructions are in [SKILL.md](plugins/straight-answers/skills/straight-answers/SKILL.md).
 
 ### Try it
 
@@ -43,11 +43,11 @@ After registering the marketplace, run in your terminal:
 claude plugin install straight-answers@pareeknikhil
 ```
 
-Start a new Claude Code session, then ask a yes/no question and check that the first line answers it.
+Start a new Claude Code session and invoke `/straight-answers:straight-answers`. Ask it to follow the skill throughout the session.
 
 ## Installation
 
-Once the repository is published at `pareeknikhil/skills`, register it once in Claude Code or Codex and install either or both plugins. Cursor's local installation steps are below.
+Register `pareeknikhil/skills` once in each coding tool you use, then install either or both plugins using the steps below.
 
 ### Claude Code
 
@@ -61,7 +61,7 @@ Run these commands separately inside a Claude Code session:
 
 Start a new session after installation.
 
-### Codex
+### Codex CLI
 
 Run these commands in your terminal:
 
@@ -71,16 +71,24 @@ codex plugin add comments-say-why@pareeknikhil
 codex plugin add straight-answers@pareeknikhil
 ```
 
-Start a new session after installation. For `straight-answers`, the hook support and trust requirements above still apply.
+Start a new session after installation. Invoke `$straight-answers` and ask it to follow the skill throughout the session.
 
 ### Cursor
 
-For a local installation in the Cursor editor:
+Register the marketplace in your terminal using Cursor's CLI:
 
-1. Clone or download this repository.
-2. Copy either or both plugin folders from `plugins/` into `~/.cursor/plugins/local/`, preserving each folder's name and hidden `.cursor-plugin` directory.
-3. Restart Cursor or run **Developer: Reload Window**, then confirm the plugin appears under **Customize**.
+```bash
+cursor-agent plugin marketplace add https://github.com/pareeknikhil/skills
+```
 
-Local plugin imports must be allowed; Enterprise users may need administrator approval. See [Cursor's local plugin instructions](https://cursor.com/docs/plugins#test-plugins-locally).
+Then install the plugins interactively:
 
-Both plugins have local loading configured; end-to-end behaviour still needs testing. Local copies do not receive marketplace updates; replace the copied folders when updating.
+1. Run `cursor-agent` and type `/plugin`.
+2. Open the **Marketplace** tab and select `comments-say-why`, `straight-answers`, or both.
+3. Install each selected plugin, choosing **User** or **Project** scope.
+
+Adding the marketplace does not install its plugins. User-scope installations are also available in the Cursor editor. See [Cursor's installation guidance](https://forum.cursor.com/t/unable-to-find-a-cli-command-to-install-a-cursor-plugin-after-adding-its-marketplace-repository/166016).
+
+## License
+
+MIT License. See [LICENSE](LICENSE).

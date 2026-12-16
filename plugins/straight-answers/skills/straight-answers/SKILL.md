@@ -1,6 +1,6 @@
 ---
-description: Direct answers, plain language, and approval before changes.
-alwaysApply: true
+name: straight-answers
+description: Give direct, concise answers and clear change proposals. Use when the user asks for straight answers, plain language, candid feedback, or approval before changes/code changes.
 ---
 
 # straight-answers

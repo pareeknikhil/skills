@@ -1,9 +1,10 @@
 {
     "name": "straight-answers",
-    "version": "0.1.0",
-    "description": "Seven rules for how the agent answers and acts: answer first, match detail to the question’s complexity, use plain words, don’t just agree, discuss and ask before changes, show changes clearly, and avoid filler. Loaded into every session by a SessionStart hook.",
+    "version": "0.2.0",
+    "description": "Seven rules for how the agent answers and acts: answer first, match detail to the question’s complexity, use plain words, don’t just agree, discuss and ask before changes, show changes clearly, and avoid filler.",
     "author": {
         "name": "Nikhil Pareek"
 },
-"keywords": ["communication", "concise", "plain-english", "ask-before-changes", "no-slop"]
+"keywords": ["communication", "concise", "plain-english", "ask-before-changes", "no-slop"],
+"skills": "./skills/"
 }
