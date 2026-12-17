@@ -21,7 +21,7 @@ Install only the plugins you want. Support varies by coding agent, as noted belo
 
 > ### 1.2 `straight-answers`
 >
-> **Purpose:** Make agent responses direct, clear, and easy to review.
+> **Purpose:** Get direct, clear answers and easy-to-review code changes—not automatic agreement.
 >
 > - Answers the question first and matches detail to the task.
 > - Uses plain language and checks facts instead of simply agreeing.
