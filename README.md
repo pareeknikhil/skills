@@ -1,55 +1,45 @@
-# skills
+# Skills
 
-A collection of plugins for coding agents. Install only the plugins you want; support varies by agent as noted below.
+Practical skills for better AI-assisted software development—because developers still own the decisions.
 
-## comments-say-why
+Install only the plugins you want. Support varies by coding agent, as noted below.
 
-A one-skill plugin for coding agents that makes the agent write code comments that explain **why**, not **what**.
+## 1. Available skills
 
-- Writes a comment only for what the code can't say: a reason, a constraint, a workaround, a warning, or units.
-- Never writes comments that restate the code, describe history, or narrate the change (that belongs in the commit message).
-- Removes comments that repeat the code, but only on lines it is already editing. Everything else is left alone.
-- Never deletes docstrings, license headers, TODOs, lint or tool directives, or generated-file markers.
+> ### 1.1 `comments-say-why`
+>
+> **Purpose:** Keep code comments focused on **why**, not **what**.
+>
+> - Adds comments only for reasons, constraints, workarounds, warnings, or units.
+> - Avoids comments that repeat the code or narrate a change.
+> - Removes redundant comments only on lines the agent is already editing.
+> - Preserves docstrings, license headers, TODOs, tool directives, and generated-file markers.
+>
+> **Best for:** Writing or editing code in any language. The skill is selected per task and is not an always-on session rule.
+>
+> [Read the skill instructions](plugins/comments-say-why/skills/comments-say-why/SKILL.md)
 
-Works with any language. The agent can select the skill when writing or editing code; it is not an always-on session rule. No hook or script is required.
+> ### 1.2 `straight-answers`
+>
+> **Purpose:** Make agent responses direct, clear, and easy to review.
+>
+> - Answers the question first and matches detail to the task.
+> - Uses plain language and checks facts instead of simply agreeing.
+> - Proposes changes before editing and waits for approval.
+> - Shows proposed edits with file locations and focused diffs.
+> - Avoids filler and unnecessary options.
+>
+> **Best for:** Sessions where you want concise answers and explicit approval before changes. Invoke it directly when you want it applied throughout the session.
+>
+> [Read the skill instructions](plugins/straight-answers/skills/straight-answers/SKILL.md)
 
-The instructions are in [SKILL.md](plugins/comments-say-why/skills/comments-say-why/SKILL.md).
+Both plugins are instruction-only: no hooks or scripts are required.
 
-### Try it
+## 2. Installation
 
-Register the marketplace first using the [installation instructions](#installation). For Claude Code, run in your terminal:
+Register `pareeknikhil/skills` once in each coding tool, then install either or both plugins.
 
-```bash
-claude plugin install comments-say-why@pareeknikhil
-```
-
-Then ask your coding agent to write or edit some code and look at the comments it produces.
-
-## straight-answers
-
-A small plugin for coding agents with seven rules: answer first, match detail to the question's complexity, use plain words, don't just agree, discuss and ask before any change, show changes clearly, and avoid filler.
-
-Invoke straight-answers and ask the agent to follow it throughout the session.
-Automatic selection is also possible, but session-wide activation is not guaranteed.
-No hooks or scripts are required.
-
-The instructions are in [SKILL.md](plugins/straight-answers/skills/straight-answers/SKILL.md).
-
-### Try it
-
-After registering the marketplace, run in your terminal:
-
-```bash
-claude plugin install straight-answers@pareeknikhil
-```
-
-Start a new Claude Code session and invoke `/straight-answers:straight-answers`. Ask it to follow the skill throughout the session.
-
-## Installation
-
-Register `pareeknikhil/skills` once in each coding tool you use, then install either or both plugins using the steps below.
-
-### Claude Code
+### 2.1 Claude Code
 
 Run these commands separately inside a Claude Code session:
 
@@ -61,7 +51,7 @@ Run these commands separately inside a Claude Code session:
 
 Start a new session after installation.
 
-### Codex CLI
+### 2.2 Codex CLI
 
 Run these commands in your terminal:
 
@@ -71,11 +61,11 @@ codex plugin add comments-say-why@pareeknikhil
 codex plugin add straight-answers@pareeknikhil
 ```
 
-Start a new session after installation. Invoke `$straight-answers` and ask it to follow the skill throughout the session.
+Start a new session after installation.
 
-### Cursor
+### 2.3 Cursor
 
-Register the marketplace in your terminal using Cursor's CLI:
+Register the marketplace in your terminal:
 
 ```bash
 cursor-agent plugin marketplace add https://github.com/pareeknikhil/skills
@@ -85,10 +75,23 @@ Then install the plugins interactively:
 
 1. Run `cursor-agent` and type `/plugin`.
 2. Open the **Marketplace** tab and select `comments-say-why`, `straight-answers`, or both.
-3. Install each selected plugin, choosing **User** or **Project** scope.
+3. Install each selected plugin using **User** or **Project** scope.
 
-Adding the marketplace does not install its plugins. User-scope installations are also available in the Cursor editor. See [Cursor's installation guidance](https://forum.cursor.com/t/unable-to-find-a-cli-command-to-install-a-cursor-plugin-after-adding-its-marketplace-repository/166016).
+Adding the marketplace does not install its plugins. User-scope installation is also available in the Cursor editor. See [Cursor's installation guidance](https://forum.cursor.com/t/unable-to-find-a-cli-command-to-install-a-cursor-plugin-after-adding-its-marketplace-repository/166016).
 
-## License
+## 3. Try the skills
+
+### 3.1 `comments-say-why`
+
+Ask your coding agent to write or edit code, then inspect whether its comments explain a reason or constraint instead of restating the code.
+
+### 3.2 `straight-answers`
+
+- **Claude Code:** Invoke `/straight-answers:straight-answers`.
+- **Codex CLI:** Invoke `$straight-answers`.
+
+Ask the agent to follow the skill throughout the session.
+
+## 4. License
 
 MIT License. See [LICENSE](LICENSE).
