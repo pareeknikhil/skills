@@ -61,7 +61,15 @@ with these conventions, flag the conflict.
   approaches and conversational history.
 - Always include `## Summary` and `## Validation`. Preserve additional sections
   required by the repository's PR template.
-- Use this description structure, replacing the placeholders:
+- Keep `Summary` concise: explain the purpose and resulting change.
+- Add `## Changes` when the implementation details need a separate explanation.
+  For changes spanning distinct areas, use descriptive topic headings instead,
+  such as `Visualization`, `Acquisition`, and `Maintenance`.
+- Use `Changes` rather than `What changed`, and `Validation` rather than
+  `Testing`, to keep section names consistent.
+- Add `## Notes` only for relevant context not covered elsewhere.
+- Omit unnecessary sections and avoid repeating the same details.
+- Use this minimal structure for small PRs, replacing the placeholders:
 
 ```markdown
 ## Summary
