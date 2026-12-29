@@ -33,11 +33,26 @@ Install only the plugins you want. Support varies by coding agent, as noted belo
 >
 > [Read the skill instructions](plugins/straight-answers/skills/straight-answers/SKILL.md)
 
-Both plugins are instruction-only: no hooks or scripts are required.
+> ### 1.3 `git-standards`
+>
+> **Purpose:** Prepare consistent branches, commits, and pull requests across repositories.
+>
+> - Uses `feature/<short-kebab-case>` for new branches and `<type>: <imperative summary>` for commits.
+> - Writes action-oriented PR titles and descriptions covering changes and validation.
+> - Defines the conventions directly, without requiring repository-history research.
+> - Checks unstaged and staged whitespace before creating a commit.
+> - Reports existing validation results without starting tests or formatting.
+> - Performs Git or PR operations only when requested.
+>
+> **Best for:** Naming branches, preparing commits, and creating or updating PR titles and descriptions.
+>
+> [Read the skill instructions](plugins/git-standards/skills/git-standards/SKILL.md)
+
+All plugins are instruction-only: no hooks or scripts are required.
 
 ## 2. Installation
 
-Register `pareeknikhil/skills` once in each coding tool, then install either or both plugins.
+Register `pareeknikhil/skills` once in each coding tool, then install the plugins you want.
 
 ### 2.1 Claude Code
 
@@ -47,6 +62,7 @@ Run these commands separately inside a Claude Code session:
 /plugin marketplace add pareeknikhil/skills
 /plugin install comments-say-why@pareeknikhil
 /plugin install straight-answers@pareeknikhil
+/plugin install git-standards@pareeknikhil
 ```
 
 Start a new session after installation.
@@ -59,6 +75,7 @@ Run these commands in your terminal:
 codex plugin marketplace add pareeknikhil/skills
 codex plugin add comments-say-why@pareeknikhil
 codex plugin add straight-answers@pareeknikhil
+codex plugin add git-standards@pareeknikhil
 ```
 
 Start a new session after installation.
@@ -74,7 +91,7 @@ cursor-agent plugin marketplace add https://github.com/pareeknikhil/skills
 Then install the plugins interactively:
 
 1. Run `cursor-agent` and type `/plugin`.
-2. Open the **Marketplace** tab and select `comments-say-why`, `straight-answers`, or both.
+2. Open the **Marketplace** tab and select the plugins you want: `comments-say-why`, `straight-answers`, or `git-standards`.
 3. Install each selected plugin using **User** or **Project** scope.
 
 Adding the marketplace does not install its plugins. User-scope installation is also available in the Cursor editor. See [Cursor's installation guidance](https://forum.cursor.com/t/unable-to-find-a-cli-command-to-install-a-cursor-plugin-after-adding-its-marketplace-repository/166016).
@@ -91,6 +108,17 @@ Ask your coding agent to write or edit code, then inspect whether its comments e
 - **Codex CLI:** Invoke `$straight-answers`.
 
 Ask the agent to follow the skill throughout the session.
+
+### 3.3 `git-standards`
+
+- **Claude Code:** Invoke `/git-standards:git-standards`.
+- **Codex CLI:** Invoke `$git-standards`.
+- **Cursor:** Select the installed `git-standards` skill when preparing a Git or PR task.
+
+From the repository checkout, ask:
+
+> Inspect my changes and suggest a branch name, commit message, PR title,
+> and PR description using git-standards. Provide suggestions only.
 
 ## 4. License
 
