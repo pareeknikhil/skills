@@ -13,6 +13,11 @@
       "name": "straight-answers",
       "source": "plugins/straight-answers",
       "description": "Answer directly, use plain language, and ask before making changes."
+    },
+    {
+      "name": "git-standards",
+      "source": "plugins/git-standards",
+      "description": "Apply fixed standards for branch names, commit messages, and pull request titles and descriptions."
     }
   ]
 }
